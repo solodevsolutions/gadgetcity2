@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Gadget City | Premium Electronics Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        :root {
+            --primary-blue: #0066cc;
+            --secondary-blue: #0088ff;
+            --dark-blue: #004080;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #6c757d;
+            --black: #212529;
+            --accent: #ff6b35;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            background-color: var(--light-gray);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .full-width {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+        
+        .logo i {
+            font-size: 2.2rem;
+        }
+        
+        .logo span {
+            color: var(--black);
+        }
+        
+        .search-bar {
+            display: flex;
+            flex: 0 1 500px;
+            margin: 0 20px;
+        }
+        
+        .search-bar input {
+            flex-grow: 1;
+            padding: 12px 20px;
+            border: 2px solid var(--medium-gray);
+            border-radius: 8px 0 0 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+        
+        .search-bar button {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            padding: 0 24px;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .search-bar button:hover {
+            background-color: var(--dark-blue);
+        }
+        
+        .header-icons {
+            display: flex;
+            gap: 24px;
+        }
+        
+        .header-icons a {
+            color: var(--black);
+            font-size: 1.4rem;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .header-icons a:hover {
+            color: var(--primary-blue);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent);
+            color: var(--white);
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: var(--black);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            position: relative;
+        }
+        
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 16px 24px;
+            display: block;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            background-color: var(--primary-blue);
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: var(--white);
+            min-width: 220px;
+            box-shadow: var(--shadow);
+            border-radius: 0 0 8px 8px;
+            z-index: 1;
+        }
+        
+        .dropdown-content a {
+            color: var(--black);
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--medium-gray);
+        }
+        
+        .dropdown:hover .dropdown-content {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Page Header with Minimum Height */
+        .page-header {
+            background: 
+                linear-gradient(to right, rgba(0, 0, 0, 0.8), rgba(0, 51, 102, 0.8)),
+                url('https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .page-header-content {
+            width: 100%;
+        }
+        
+        .page-title {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+        
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .breadcrumb a {
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--secondary-blue);
+        }
+        
+        .breadcrumb i {
+            font-size: 0.8rem;
+        }
+        
+        /* Products Page Layout */
+        .products-page {
+            padding: 60px 0;
+            width: 100%;
+        }
+        
+        .products-layout {
+            display: flex;
+            gap: 30px;
+        }
+        
+        /* FIXED: Scrollable Filters Sidebar */
+        .filters-sidebar {
+            flex: 0 0 280px;
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+            display: flex;
+            flex-direction: column;
+            max-height: calc(100vh - 140px);
+        }
+        
+        .filters-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 25px 15px 25px;
+            border-bottom: 2px solid var(--medium-gray);
+            flex-shrink: 0;
+        }
+        
+        .filters-header h3 {
+            font-size: 1.5rem;
+            color: var(--black);
+        }
+        
+        .clear-filters {
+            color: var(--primary-blue);
+            background: none;
+            border: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .clear-filters:hover {
+            color: var(--dark-blue);
+            text-decoration: underline;
+        }
+        
+        /* Scrollable Filters Container */
+        .filters-container {
+            padding: 0 25px 25px 25px;
+            overflow-y: auto;
+            flex-grow: 1;
+            max-height: calc(100vh - 220px);
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary-blue) var(--light-gray);
+        }
+        
+        .filters-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .filters-container::-webkit-scrollbar-track {
+            background: var(--light-gray);
+            border-radius: 3px;
+        }
+        
+        .filters-container::-webkit-scrollbar-thumb {
+            background-color: var(--primary-blue);
+            border-radius: 3px;
+        }
+        
+        .filter-group {
+            margin-bottom: 25px;
+        }
+        
+        .filter-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--black);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .filter-title i {
+            transition: var(--transition);
+        }
+        
+        .filter-options {
+            display: block;
+            max-height: 200px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+        
+        .filter-options::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .filter-options::-webkit-scrollbar-track {
+            background: var(--light-gray);
+            border-radius: 2px;
+        }
+        
+        .filter-options::-webkit-scrollbar-thumb {
+            background-color: var(--medium-gray);
+            border-radius: 2px;
+        }
+        
+        .filter-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+        
+        .filter-option input {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        
+        .filter-option label {
+            cursor: pointer;
+            font-size: 0.95rem;
+            flex-grow: 1;
+        }
+        
+        .filter-count {
+            color: var(--dark-gray);
+            font-size: 0.85rem;
+        }
+        
+        .price-range {
+            padding: 5px 0;
+        }
+        
+        .price-inputs {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .price-input {
+            width: 48%;
+        }
+        
+        .price-input label {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            color: var(--dark-gray);
+        }
+        
+        .price-input input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid var(--medium-gray);
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+        
+        .price-slider {
+            width: 100%;
+            height: 6px;
+            background-color: var(--medium-gray);
+            border-radius: 3px;
+            position: relative;
+            margin: 20px 0;
+        }
+        
+        .price-slider-inner {
+            position: absolute;
+            left: 25%;
+            right: 25%;
+            height: 100%;
+            background-color: var(--primary-blue);
+            border-radius: 3px;
+        }
+        
+        .price-slider-handle {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            background-color: var(--primary-blue);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .price-slider-handle.min {
+            left: 25%;
+        }
+        
+        .price-slider-handle.max {
+            right: 25%;
+        }
+        
+        .rating-filter {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .rating-option {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .rating-stars {
+            color: #ffc107;
+            margin-right: 10px;
+        }
+        
+        .rating-text {
+            font-size: 0.9rem;
+        }
+        
+        /* Products Grid */
+        .products-content {
+            flex: 1;
+        }
+        
+        .products-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        
+        .results-count {
+            font-size: 1rem;
+            color: var(--dark-gray);
+        }
+        
+        .sort-options {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .sort-options label {
+            font-size: 0.95rem;
+            color: var(--dark-gray);
+        }
+        
+        .sort-select {
+            padding: 8px 15px;
+            border: 1px solid var(--medium-gray);
+            border-radius: 6px;
+            background-color: var(--white);
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .sort-select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+        
+        .view-toggle {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .view-toggle button {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--white);
+            border: 1px solid var(--medium-gray);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--dark-gray);
+        }
+        
+        .view-toggle button.active {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border-color: var(--primary-blue);
+        }
+        
+        .view-toggle button:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .product-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            animation: fadeInUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        .badge-sale {
+            background-color: var(--accent);
+        }
+        
+        .badge-new {
+            background-color: #00cc66;
+        }
+        
+        .badge-limited {
+            background-color: #9c27b0;
+        }
+        
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-color: var(--light-gray);
+        }
+        
+        .product-image img {
+            max-width: 100%;
+            max-height: 100%;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-category {
+            font-size: 0.8rem;
+            color: var(--dark-gray);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--black);
+        }
+        
+        .product-description {
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .product-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .rating-stars {
+            color: #ffc107;
+            font-size: 0.9rem;
+            margin-right: 8px;
+        }
+        
+        .rating-count {
+            font-size: 0.85rem;
+            color: var(--dark-gray);
+        }
+        
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+        
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        
+        .old-price {
+            font-size: 1rem;
+            color: var(--dark-gray);
+            text-decoration: line-through;
+            margin-right: 8px;
+        }
+        
+        .add-to-cart {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .add-to-cart:hover {
+            background-color: var(--dark-blue);
+            transform: rotate(90deg);
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 50px;
+        }
+        
+        .pagination-button {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--white);
+            border: 1px solid var(--medium-gray);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--black);
+            font-size: 0.95rem;
+        }
+        
+        .pagination-button:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+        
+        .pagination-button.active {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border-color: var(--primary-blue);
+        }
+        
+        .pagination-button.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .pagination-button.disabled:hover {
+            border-color: var(--medium-gray);
+            color: var(--black);
+        }
+        
+        /* Active Filters */
+        .active-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .active-filter {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--light-gray);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .remove-filter {
+            background: none;
+            border: none;
+            color: var(--dark-gray);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .remove-filter:hover {
+            color: var(--accent);
+        }
+        
+        /* Mobile Filters Toggle */
+        .mobile-filters-toggle {
+            display: none;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 20px;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .mobile-filters-toggle:hover {
+            background-color: var(--dark-blue);
+        }
+        
+        .mobile-filters-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+        }
+        
+        .mobile-filters-sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 300px;
+            height: 100%;
+            background-color: var(--white);
+            z-index: 1002;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .mobile-filters-sidebar.active {
+            transform: translateX(0);
+        }
+        
+        .mobile-filters-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 2px solid var(--medium-gray);
+        }
+        
+        .close-filters {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--dark-gray);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 60px 0 30px;
+            width: 100%;
+            margin-top: 80px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: var(--white);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary-blue);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: var(--medium-gray);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-blue);
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary-blue);
+            transform: translateY(-5px);
+        }
+        
+        .newsletter input {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: none;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+        }
+        
+        .newsletter input::placeholder {
+            color: var(--medium-gray);
+        }
+        
+        .newsletter button {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .newsletter button:hover {
+            background-color: var(--secondary-blue);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--medium-gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .products-layout {
+                gap: 20px;
+            }
+            
+            .filters-sidebar {
+                flex: 0 0 250px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .filters-sidebar {
+                display: none;
+            }
+            
+            .mobile-filters-toggle {
+                display: flex;
+            }
+            
+            .products-layout {
+                flex-direction: column;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .page-title {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-wrap: wrap;
+            }
+            
+            .search-bar {
+                order: 3;
+                flex: 1 1 100%;
+                margin-top: 20px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links a {
+                padding: 12px 16px;
+            }
+            
+            .page-title {
+                font-size: 2.2rem;
+            }
+            
+            .products-toolbar {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+            
+            .mobile-filters-sidebar {
+                width: 280px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .logo i {
+                font-size: 1.8rem;
+            }
+            
+            .page-title {
+                font-size: 1.8rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pagination {
+                flex-wrap: wrap;
+            }
+            
+            .mobile-filters-sidebar {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="full-width">
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <i class="fas fa-microchip"></i>
+                Gadget<span>City</span>
+            </a>
+            
+            <div class="search-bar">
+                <input type="text" placeholder="Search products...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="header-icons">
+                <a href="#"><i class="fas fa-user"></i></a>
+                <a href="#">
+                    <i class="fas fa-heart"></i>
+                    <span class="cart-count">3</span>
+                </a>
+                <a href="#">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">5</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <nav class="full-width">
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="products.html">Products <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="#" data-category="smartphones">Smartphones</a>
+                            <a href="#" data-category="laptops">Laptops & Computers</a>
+                            <a href="#" data-category="tablets">Tablets</a>
+                            <a href="#" data-category="wearables">Wearables</a>
+                            <a href="#" data-category="audio">Audio Devices</a>
+                            <a href="#" data-category="gaming">Gaming</a>
+                        </div>
+                    </li>
+                    <li><a href="#">Deals</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Brands</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Page Header -->
+    <section class="page-header full-width">
+        <div class="container page-header-content">
+            <div>
+                <h1 class="page-title">Our Products</h1>
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Products</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Products Page -->
+    <section class="products-page full-width">
+        <div class="container">
+            <!-- Mobile Filters Toggle -->
+            <button class="mobile-filters-toggle" id="mobileFiltersToggle">
+                <i class="fas fa-filter"></i>
+                Filters
+            </button>
+            
+            <!-- Mobile Filters Overlay -->
+            <div class="mobile-filters-overlay" id="mobileFiltersOverlay"></div>
+            
+            <!-- Mobile Filters Sidebar -->
+            <div class="mobile-filters-sidebar" id="mobileFiltersSidebar">
+                <div class="mobile-filters-header">
+                    <h3>Filters</h3>
+                    <button class="close-filters" id="closeFilters">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="filters-container" id="mobileFiltersContainer">
+                    <!-- Mobile filters will be inserted here -->
+                </div>
+            </div>
+            
+            <!-- Active Filters -->
+            <div class="active-filters" id="activeFilters">
+                <!-- Active filters will appear here -->
+            </div>
+            
+            <div class="products-layout">
+                <!-- Desktop Filters Sidebar -->
+                <aside class="filters-sidebar">
+                    <div class="filters-header">
+                        <h3>Filters</h3>
+                        <button class="clear-filters" id="clearFilters">Clear All</button>
+                    </div>
+                    
+                    <!-- Scrollable Filters Container -->
+                    <div class="filters-container">
+                        <!-- Category Filter -->
+                        <div class="filter-group">
+                            <div class="filter-title">
+                                Category
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="filter-options">
+                                <div class="filter-option">
+                                    <input type="checkbox" id="category-smartphones" data-filter="category" value="smartphones">
+                                    <label for="category-smartphones">Smartphones</label>
+                                    <span class="filter-count">(8)</span>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="category-laptops" data-filter="category" value="laptops">
+                                    <label for="category-laptops">Laptops</label>
+                                    <span class="filter-count">(6)</span>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="category-tablets" data-filter="category" value="tablets">
+                                    <label for="category-tablets">Tablets</label>
+                                    <span class="filter-count">(4)</span>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="category-wearables" data-filter="category" value="wearables">
+                                    <label for="category-wearables">Wearables</label>
+                                    <span class="filter-count">(5)</span>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="category-audio" data-filter="category" value="audio">
+                                    <label for="category-audio">Audio</label>
+                                    <span class="filter-count">(4)</span>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="category-gaming" data-filter="category" value="gaming">
+                                    <label for="category-gaming">Gaming</label>
+                                    <span class="filter-count">(3)</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Brand Filter -->
+                        <div class="filter-group">
+                            <div class="filter-title">
+                                Brand
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="filter-options">
+                                <div class="filter-option">
+                                    <input type="checkbox" id="brand-apple" data-filter="brand" value="apple">
+                                    <label for="brand-apple">Apple</label>
+                                    <span class="filter-count">(6)</span>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="brand-samsung" data-filter="brand" value="samsung">
+                                    <label for="brand-samsung">Samsung</label>
+                                    <span class="filter-count">(5)</span>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="brand-sony" data-filter="brand" value="sony">
+                                    <label for="brand-sony">Sony</label>
+                                    <span class="filter-count">(4)</span>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="brand-dell" data-filter="brand" value="dell">
+                                    <label for="brand-dell">Dell</label>
+                                    <span class="filter-count">(3)</span>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="brand-hp" data-filter="brand" value="hp">
+                                    <label for="brand-hp">HP</label>
+                                    <span class="filter-count">(3)</span>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="brand-google" data-filter="brand" value="google">
+                                    <label for="brand-google">Google</label>
+                                    <span class="filter-count">(2)</span>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="brand-microsoft" data-filter="brand" value="microsoft">
+                                    <label for="brand-microsoft">Microsoft</label>
+                                    <span class="filter-count">(2)</span>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="brand-lg" data-filter="brand" value="lg">
+                                    <label for="brand-lg">LG</label>
+                                    <span class="filter-count">(2)</span>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="brand-asus" data-filter="brand" value="asus">
+                                    <label for="brand-asus">ASUS</label>
+                                    <span class="filter-count">(3)</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Price Filter -->
+                        <div class="filter-group">
+                            <div class="filter-title">
+                                Price Range
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="price-range">
+                                <div class="price-inputs">
+                                    <div class="price-input">
+                                        <label for="minPrice">Min</label>
+                                        <input type="number" id="minPrice" value="0" min="0" max="5000">
+                                    </div>
+                                    <div class="price-input">
+                                        <label for="maxPrice">Max</label>
+                                        <input type="number" id="maxPrice" value="3000" min="0" max="5000">
+                                    </div>
+                                </div>
+                                <div class="price-slider">
+                                    <div class="price-slider-inner"></div>
+                                    <div class="price-slider-handle min"></div>
+                                    <div class="price-slider-handle max"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Rating Filter -->
+                        <div class="filter-group">
+                            <div class="filter-title">
+                                Customer Rating
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="rating-filter">
+                                <div class="rating-option">
+                                    <input type="checkbox" id="rating-5" data-filter="rating" value="5">
+                                    <div class="rating-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span class="rating-text">& above</span>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="checkbox" id="rating-4" data-filter="rating" value="4">
+                                    <div class="rating-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <span class="rating-text">& above</span>
+                                </div>
+                                <div class="rating-option">
+                                    <input type="checkbox" id="rating-3" data-filter="rating" value="3">
+                                    <div class="rating-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <span class="rating-text">& above</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Availability Filter -->
+                        <div class="filter-group">
+                            <div class="filter-title">
+                                Availability
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="filter-options">
+                                <div class="filter-option">
+                                    <input type="checkbox" id="availability-instock" data-filter="availability" value="instock">
+                                    <label for="availability-instock">In Stock</label>
+                                    <span class="filter-count">(24)</span>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="availability-outofstock" data-filter="availability" value="outofstock">
+                                    <label for="availability-outofstock">Out of Stock</label>
+                                    <span class="filter-count">(6)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+                
+                <!-- Products Content -->
+                <main class="products-content">
+                    <!-- Products Toolbar -->
+                    <div class="products-toolbar">
+                        <div class="results-count">
+                            Showing <span id="resultsCount">30</span> products
+                        </div>
+                        <div class="sort-options">
+                            <label for="sortBy">Sort by:</label>
+                            <select class="sort-select" id="sortBy">
+                                <option value="default">Default</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="name-asc">Name: A to Z</option>
+                                <option value="name-desc">Name: Z to A</option>
+                                <option value="rating">Highest Rated</option>
+                                <option value="newest">Newest</option>
+                            </select>
+                        </div>
+                        <div class="view-toggle">
+                            <button class="active" id="gridView">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button id="listView">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Products Grid -->
+                    <div class="products-grid" id="productsContainer">
+                        <!-- Products will be dynamically loaded here -->
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="pagination">
+                        <button class="pagination-button disabled">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="pagination-button active">1</button>
+                        <button class="pagination-button">2</button>
+                        <button class="pagination-button">3</button>
+                        <button class="pagination-button">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="full-width">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Gadget City</h3>
+                    <p>Your premier destination for the latest electronics and gadgets. We offer premium products with exceptional customer service.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Shop</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Smartphones</a></li>
+                        <li><a href="#">Laptops</a></li>
+                        <li><a href="#">Tablets</a></li>
+                        <li><a href="#">Wearables</a></li>
+                        <li><a href="#">Audio</a></li>
+                        <li><a href="#">Accessories</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to get updates on new arrivals, special offers and more.</p>
+                    <div class="newsletter">
+                        <input type="email" placeholder="Your email address">
+                        <button>Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Gadget City. All rights reserved. | Designed with <i class="fas fa-heart" style="color: #ff4757;"></i> for electronics enthusiasts</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Product Data - 30 products
+        const products = [
+            // Smartphones
+            { id: 1, name: "UltraPhone X Pro", category: "smartphones", brand: "apple", price: 999.99, rating: 4.8, availability: "instock", badge: "new", image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 2, name: "Galaxy S23 Ultra", category: "smartphones", brand: "samsung", price: 1199.99, rating: 4.7, availability: "instock", badge: "new", image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 3, name: "Pixel 8 Pro", category: "smartphones", brand: "google", price: 899.99, rating: 4.6, availability: "instock", badge: "new", image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 4, name: "iPhone 14 Pro", category: "smartphones", brand: "apple", price: 1099.99, rating: 4.9, availability: "instock", badge: "sale", image: "https://images.unsplash.com/photo-1663499482523-1c0c1eae0991?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 5, name: "Galaxy Z Fold 5", category: "smartphones", brand: "samsung", price: 1799.99, rating: 4.5, availability: "instock", badge: "limited", image: "https://images.unsplash.com/photo-1621330396175-92a4348dd96b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 6, name: "Xperia 1 V", category: "smartphones", brand: "sony", price: 1299.99, rating: 4.4, availability: "instock", badge: "new", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 7, name: "Velvet 2 Pro", category: "smartphones", brand: "lg", price: 799.99, rating: 4.2, availability: "instock", badge: "sale", image: "https://images.unsplash.com/photo-1596558450268-9c27524ba856?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 8, name: "ROG Phone 7", category: "smartphones", brand: "asus", price: 999.99, rating: 4.7, availability: "instock", badge: "new", image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            
+            // Laptops
+            { id: 9, name: "MacBook Pro 16\"", category: "laptops", brand: "apple", price: 2499.99, rating: 4.9, availability: "instock", badge: "new", image: "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 10, name: "XPS 15", category: "laptops", brand: "dell", price: 1899.99, rating: 4.7, availability: "instock", badge: "sale", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 11, name: "Spectre x360", category: "laptops", brand: "hp", price: 1499.99, rating: 4.6, availability: "instock", badge: "new", image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 12, name: "Surface Laptop 5", category: "laptops", brand: "microsoft", price: 1299.99, rating: 4.5, availability: "instock", badge: "new", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 13, name: "ROG Zephyrus G14", category: "laptops", brand: "asus", price: 1599.99, rating: 4.8, availability: "instock", badge: "limited", image: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 14, name: "ThinkPad X1 Carbon", category: "laptops", brand: "lenovo", price: 1699.99, rating: 4.6, availability: "instock", badge: "sale", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            
+            // Tablets
+            { id: 15, name: "iPad Pro 12.9\"", category: "tablets", brand: "apple", price: 1099.99, rating: 4.8, availability: "instock", badge: "new", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 16, name: "Galaxy Tab S9 Ultra", category: "tablets", brand: "samsung", price: 1199.99, rating: 4.7, availability: "instock", badge: "new", image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 17, name: "Surface Pro 9", category: "tablets", brand: "microsoft", price: 999.99, rating: 4.6, availability: "instock", badge: "sale", image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 18, name: "Xperia Tablet Z", category: "tablets", brand: "sony", price: 899.99, rating: 4.3, availability: "outofstock", badge: "", image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            
+            // Wearables
+            { id: 19, name: "Apple Watch Ultra 2", category: "wearables", brand: "apple", price: 799.99, rating: 4.8, availability: "instock", badge: "new", image: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 20, name: "Galaxy Watch 6 Classic", category: "wearables", brand: "samsung", price: 449.99, rating: 4.7, availability: "instock", badge: "new", image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 21, name: "Fitbit Sense 2", category: "wearables", brand: "google", price: 299.99, rating: 4.5, availability: "instock", badge: "sale", image: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 22, name: "Garmin Fenix 7", category: "wearables", brand: "garmin", price: 699.99, rating: 4.8, availability: "instock", badge: "limited", image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 23, name: "Oculus Quest 3", category: "wearables", brand: "meta", price: 499.99, rating: 4.6, availability: "instock", badge: "new", image: "https://images.unsplash.com/photo-1593508512255-86ab42a8e620?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            
+            // Audio
+            { id: 24, name: "AirPods Pro 2", category: "audio", brand: "apple", price: 249.99, rating: 4.8, availability: "instock", badge: "new", image: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 25, name: "Sony WH-1000XM5", category: "audio", brand: "sony", price: 399.99, rating: 4.9, availability: "instock", badge: "sale", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 26, name: "Bose QuietComfort 45", category: "audio", brand: "bose", price: 329.99, rating: 4.7, availability: "instock", badge: "new", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 27, name: "Sonos Era 300", category: "audio", brand: "sonos", price: 449.99, rating: 4.6, availability: "instock", badge: "limited", image: "https://images.unsplash.com/photo-1600003263720-95b45a4035d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            
+            // Gaming
+            { id: 28, name: "PlayStation 5", category: "gaming", brand: "sony", price: 499.99, rating: 4.9, availability: "instock", badge: "new", image: "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 29, name: "Xbox Series X", category: "gaming", brand: "microsoft", price: 499.99, rating: 4.8, availability: "instock", badge: "sale", image: "https://images.unsplash.com/photo-1605901309584-818e25960a8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { id: 30, name: "Nintendo Switch OLED", category: "gaming", brand: "nintendo", price: 349.99, rating: 4.7, availability: "outofstock", badge: "", image: "https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" }
+        ];
+
+        // Filter State
+        let activeFilters = {
+            category: [],
+            brand: [],
+            rating: [],
+            availability: [],
+            minPrice: 0,
+            maxPrice: 3000
+        };
+
+        // DOM Elements
+        const productsContainer = document.getElementById('productsContainer');
+        const resultsCount = document.getElementById('resultsCount');
+        const activeFiltersContainer = document.getElementById('activeFilters');
+        const clearFiltersBtn = document.getElementById('clearFilters');
+        const sortSelect = document.getElementById('sortBy');
+        const gridViewBtn = document.getElementById('gridView');
+        const listViewBtn = document.getElementById('listView');
+        const mobileFiltersToggle = document.getElementById('mobileFiltersToggle');
+        const mobileFiltersOverlay = document.getElementById('mobileFiltersOverlay');
+        const mobileFiltersSidebar = document.getElementById('mobileFiltersSidebar');
+        const mobileFiltersContainer = document.getElementById('mobileFiltersContainer');
+        const closeFiltersBtn = document.getElementById('closeFilters');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts(products);
+            setupEventListeners();
+            updatePriceSlider();
+            setupMobileFilters();
+        });
+
+        // Setup Mobile Filters
+        function setupMobileFilters() {
+            // Copy desktop filters to mobile container
+            const desktopFilters = document.querySelector('.filters-container').innerHTML;
+            mobileFiltersContainer.innerHTML = desktopFilters;
+            
+            // Add event listeners to mobile filter elements
+            setupMobileFilterEvents();
+        }
+
+        // Setup Mobile Filter Events
+        function setupMobileFilterEvents() {
+            // Filter checkboxes in mobile sidebar
+            mobileFiltersContainer.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const filterType = this.dataset.filter;
+                    const value = this.value;
+                    
+                    if (this.checked) {
+                        if (!activeFilters[filterType].includes(value)) {
+                            activeFilters[filterType].push(value);
+                        }
+                    } else {
+                        const index = activeFilters[filterType].indexOf(value);
+                        if (index > -1) {
+                            activeFilters[filterType].splice(index, 1);
+                        }
+                    }
+                    
+                    // Also update desktop filter
+                    const desktopCheckbox = document.querySelector(`#${this.id}`);
+                    if (desktopCheckbox) desktopCheckbox.checked = this.checked;
+                    
+                    updateProducts();
+                });
+            });
+            
+            // Price inputs in mobile sidebar
+            const mobileMinPrice = mobileFiltersContainer.querySelector('#minPrice');
+            const mobileMaxPrice = mobileFiltersContainer.querySelector('#maxPrice');
+            
+            if (mobileMinPrice && mobileMaxPrice) {
+                mobileMinPrice.addEventListener('change', function() {
+                    const value = parseInt(this.value) || 0;
+                    activeFilters.minPrice = Math.min(value, activeFilters.maxPrice - 1);
+                    
+                    // Update desktop input
+                    const desktopMinPrice = document.querySelector('#minPrice');
+                    if (desktopMinPrice) desktopMinPrice.value = activeFilters.minPrice;
+                    
+                    updateProducts();
+                });
+                
+                mobileMaxPrice.addEventListener('change', function() {
+                    const value = parseInt(this.value) || 3000;
+                    activeFilters.maxPrice = Math.max(value, activeFilters.minPrice + 1);
+                    
+                    // Update desktop input
+                    const desktopMaxPrice = document.querySelector('#maxPrice');
+                    if (desktopMaxPrice) desktopMaxPrice.value = activeFilters.maxPrice;
+                    
+                    updateProducts();
+                });
+            }
+            
+            // Clear filters button in mobile
+            const mobileClearFilters = mobileFiltersContainer.querySelector('.clear-filters');
+            if (mobileClearFilters) {
+                mobileClearFilters.addEventListener('click', clearAllFilters);
+            }
+        }
+
+        // Render Products
+        function renderProducts(productsToRender) {
+            productsContainer.innerHTML = '';
+            
+            if (productsToRender.length === 0) {
+                productsContainer.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px;">
+                        <i class="fas fa-search" style="font-size: 3rem; color: var(--dark-gray); margin-bottom: 20px;"></i>
+                        <h3 style="color: var(--dark-gray); margin-bottom: 10px;">No products found</h3>
+                        <p style="color: var(--dark-gray);">Try adjusting your filters to find what you're looking for.</p>
+                    </div>
+                `;
+                resultsCount.textContent = '0';
+                return;
+            }
+            
+            productsToRender.forEach(product => {
+                const productCard = createProductCard(product);
+                productsContainer.appendChild(productCard);
+            });
+            
+            resultsCount.textContent = productsToRender.length;
+        }
+
+        // Create Product Card
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.dataset.id = product.id;
+            
+            // Determine badge class
+            let badgeClass = '';
+            let badgeText = '';
+            if (product.badge === 'new') {
+                badgeClass = 'badge-new';
+                badgeText = 'New';
+            } else if (product.badge === 'sale') {
+                badgeClass = 'badge-sale';
+                badgeText = 'Sale';
+            } else if (product.badge === 'limited') {
+                badgeClass = 'badge-limited';
+                badgeText = 'Limited';
+            }
+            
+            // Generate star rating
+            const stars = generateStarRating(product.rating);
+            
+            card.innerHTML = `
+                ${badgeClass ? `<div class="product-badge ${badgeClass}">${badgeText}</div>` : ''}
+                <div class="product-image">
+                    <img src="${product.image}" alt="${product.name}">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">${product.category.charAt(0).toUpperCase() + product.category.slice(1)}</div>
+                    <h3 class="product-title">${product.name}</h3>
+                    <p class="product-description">Premium ${product.category} with cutting-edge technology and features.</p>
+                    <div class="product-rating">
+                        <div class="rating-stars">${stars}</div>
+                        <span class="rating-count">(${product.rating})</span>
+                    </div>
+                    <div class="product-price">
+                        <div>
+                            <span class="price">$${product.price.toFixed(2)}</span>
+                        </div>
+                        <button class="add-to-cart" data-id="${product.id}">
+                            <i class="fas fa-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Generate Star Rating
+        function generateStarRating(rating) {
+            let stars = '';
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            
+            for (let i = 1; i <= 5; i++) {
+                if (i <= fullStars) {
+                    stars += '<i class="fas fa-star"></i>';
+                } else if (i === fullStars + 1 && hasHalfStar) {
+                    stars += '<i class="fas fa-star-half-alt"></i>';
+                } else {
+                    stars += '<i class="far fa-star"></i>';
+                }
+            }
+            
+            return stars;
+        }
+
+        // Filter Products
+        function filterProducts() {
+            let filteredProducts = [...products];
+            
+            // Category filter
+            if (activeFilters.category.length > 0) {
+                filteredProducts = filteredProducts.filter(product => 
+                    activeFilters.category.includes(product.category)
+                );
+            }
+            
+            // Brand filter
+            if (activeFilters.brand.length > 0) {
+                filteredProducts = filteredProducts.filter(product => 
+                    activeFilters.brand.includes(product.brand)
+                );
+            }
+            
+            // Rating filter
+            if (activeFilters.rating.length > 0) {
+                const minRating = Math.min(...activeFilters.rating);
+                filteredProducts = filteredProducts.filter(product => 
+                    product.rating >= minRating
+                );
+            }
+            
+            // Availability filter
+            if (activeFilters.availability.length > 0) {
+                filteredProducts = filteredProducts.filter(product => 
+                    activeFilters.availability.includes(product.availability)
+                );
+            }
+            
+            // Price filter
+            filteredProducts = filteredProducts.filter(product => 
+                product.price >= activeFilters.minPrice && product.price <= activeFilters.maxPrice
+            );
+            
+            // Sort products
+            filteredProducts = sortProducts(filteredProducts);
+            
+            return filteredProducts;
+        }
+
+        // Sort Products
+        function sortProducts(productsToSort) {
+            const sortValue = sortSelect.value;
+            
+            switch (sortValue) {
+                case 'price-low':
+                    return productsToSort.sort((a, b) => a.price - b.price);
+                case 'price-high':
+                    return productsToSort.sort((a, b) => b.price - a.price);
+                case 'name-asc':
+                    return productsToSort.sort((a, b) => a.name.localeCompare(b.name));
+                case 'name-desc':
+                    return productsToSort.sort((a, b) => b.name.localeCompare(a.name));
+                case 'rating':
+                    return productsToSort.sort((a, b) => b.rating - a.rating);
+                case 'newest':
+                    return productsToSort.sort((a, b) => b.id - a.id);
+                default:
+                    return productsToSort;
+            }
+        }
+
+        // Update Active Filters Display
+        function updateActiveFiltersDisplay() {
+            activeFiltersContainer.innerHTML = '';
+            
+            // Category filters
+            activeFilters.category.forEach(category => {
+                const filterElement = document.createElement('div');
+                filterElement.className = 'active-filter';
+                filterElement.innerHTML = `
+                    ${category.charAt(0).toUpperCase() + category.slice(1)}
+                    <button class="remove-filter" data-type="category" data-value="${category}">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                activeFiltersContainer.appendChild(filterElement);
+            });
+            
+            // Brand filters
+            activeFilters.brand.forEach(brand => {
+                const filterElement = document.createElement('div');
+                filterElement.className = 'active-filter';
+                filterElement.innerHTML = `
+                    ${brand.charAt(0).toUpperCase() + brand.slice(1)}
+                    <button class="remove-filter" data-type="brand" data-value="${brand}">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                activeFiltersContainer.appendChild(filterElement);
+            });
+            
+            // Rating filters
+            if (activeFilters.rating.length > 0) {
+                const minRating = Math.min(...activeFilters.rating);
+                const filterElement = document.createElement('div');
+                filterElement.className = 'active-filter';
+                filterElement.innerHTML = `
+                    ${minRating}+ Stars
+                    <button class="remove-filter" data-type="rating" data-value="${minRating}">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                activeFiltersContainer.appendChild(filterElement);
+            }
+            
+            // Availability filters
+            activeFilters.availability.forEach(availability => {
+                const filterElement = document.createElement('div');
+                filterElement.className = 'active-filter';
+                filterElement.innerHTML = `
+                    ${availability === 'instock' ? 'In Stock' : 'Out of Stock'}
+                    <button class="remove-filter" data-type="availability" data-value="${availability}">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                activeFiltersContainer.appendChild(filterElement);
+            });
+            
+            // Price filter
+            if (activeFilters.minPrice > 0 || activeFilters.maxPrice < 3000) {
+                const filterElement = document.createElement('div');
+                filterElement.className = 'active-filter';
+                filterElement.innerHTML = `
+                    $${activeFilters.minPrice} - $${activeFilters.maxPrice}
+                    <button class="remove-filter" data-type="price">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                activeFiltersContainer.appendChild(filterElement);
+            }
+        }
+
+        // Update Price Slider
+        function updatePriceSlider() {
+            // Update desktop inputs
+            const minPriceInput = document.getElementById('minPrice');
+            const maxPriceInput = document.getElementById('maxPrice');
+            
+            if (minPriceInput && maxPriceInput) {
+                minPriceInput.value = activeFilters.minPrice;
+                maxPriceInput.value = activeFilters.maxPrice;
+            }
+            
+            // Update mobile inputs
+            const mobileMinPrice = mobileFiltersContainer.querySelector('#minPrice');
+            const mobileMaxPrice = mobileFiltersContainer.querySelector('#maxPrice');
+            
+            if (mobileMinPrice && mobileMaxPrice) {
+                mobileMinPrice.value = activeFilters.minPrice;
+                mobileMaxPrice.value = activeFilters.maxPrice;
+            }
+            
+            // Update slider visual
+            const minPercent = (activeFilters.minPrice / 3000) * 100;
+            const maxPercent = (activeFilters.maxPrice / 3000) * 100;
+            
+            const priceSliderInner = document.querySelector('.price-slider-inner');
+            const minHandle = document.querySelector('.price-slider-handle.min');
+            const maxHandle = document.querySelector('.price-slider-handle.max');
+            
+            if (priceSliderInner && minHandle && maxHandle) {
+                priceSliderInner.style.left = `${minPercent}%`;
+                priceSliderInner.style.right = `${100 - maxPercent}%`;
+                minHandle.style.left = `${minPercent}%`;
+                maxHandle.style.right = `${100 - maxPercent}%`;
+            }
+            
+            // Update mobile slider visual
+            const mobilePriceSliderInner = mobileFiltersContainer.querySelector('.price-slider-inner');
+            const mobileMinHandle = mobileFiltersContainer.querySelector('.price-slider-handle.min');
+            const mobileMaxHandle = mobileFiltersContainer.querySelector('.price-slider-handle.max');
+            
+            if (mobilePriceSliderInner && mobileMinHandle && mobileMaxHandle) {
+                mobilePriceSliderInner.style.left = `${minPercent}%`;
+                mobilePriceSliderInner.style.right = `${100 - maxPercent}%`;
+                mobileMinHandle.style.left = `${minPercent}%`;
+                mobileMaxHandle.style.right = `${100 - maxPercent}%`;
+            }
+        }
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            // Desktop filter checkboxes
+            document.querySelectorAll('.filters-container input[type="checkbox"]').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const filterType = this.dataset.filter;
+                    const value = this.value;
+                    
+                    if (this.checked) {
+                        if (!activeFilters[filterType].includes(value)) {
+                            activeFilters[filterType].push(value);
+                        }
+                    } else {
+                        const index = activeFilters[filterType].indexOf(value);
+                        if (index > -1) {
+                            activeFilters[filterType].splice(index, 1);
+                        }
+                    }
+                    
+                    // Update mobile checkbox
+                    const mobileCheckbox = mobileFiltersContainer.querySelector(`#${this.id}`);
+                    if (mobileCheckbox) mobileCheckbox.checked = this.checked;
+                    
+                    updateProducts();
+                });
+            });
+            
+            // Desktop price inputs
+            const minPriceInput = document.getElementById('minPrice');
+            const maxPriceInput = document.getElementById('maxPrice');
+            
+            minPriceInput.addEventListener('change', function() {
+                const value = parseInt(this.value) || 0;
+                activeFilters.minPrice = Math.min(value, activeFilters.maxPrice - 1);
+                
+                // Update mobile input
+                const mobileMinPrice = mobileFiltersContainer.querySelector('#minPrice');
+                if (mobileMinPrice) mobileMinPrice.value = activeFilters.minPrice;
+                
+                updateProducts();
+            });
+            
+            maxPriceInput.addEventListener('change', function() {
+                const value = parseInt(this.value) || 3000;
+                activeFilters.maxPrice = Math.max(value, activeFilters.minPrice + 1);
+                
+                // Update mobile input
+                const mobileMaxPrice = mobileFiltersContainer.querySelector('#maxPrice');
+                if (mobileMaxPrice) mobileMaxPrice.value = activeFilters.maxPrice;
+                
+                updateProducts();
+            });
+            
+            // Clear filters button
+            clearFiltersBtn.addEventListener('click', clearAllFilters);
+            
+            // Sort select
+            sortSelect.addEventListener('change', updateProducts);
+            
+            // View toggle buttons
+            gridViewBtn.addEventListener('click', function() {
+                gridViewBtn.classList.add('active');
+                listViewBtn.classList.remove('active');
+                productsContainer.classList.remove('list-view');
+            });
+            
+            listViewBtn.addEventListener('click', function() {
+                listViewBtn.classList.add('active');
+                gridViewBtn.classList.remove('active');
+                productsContainer.classList.add('list-view');
+            });
+            
+            // Remove active filter buttons
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.remove-filter')) {
+                    const button = e.target.closest('.remove-filter');
+                    const filterType = button.dataset.type;
+                    const filterValue = button.dataset.value;
+                    
+                    if (filterType === 'price') {
+                        activeFilters.minPrice = 0;
+                        activeFilters.maxPrice = 3000;
+                    } else {
+                        const index = activeFilters[filterType].indexOf(filterValue);
+                        if (index > -1) {
+                            activeFilters[filterType].splice(index, 1);
+                        }
+                        
+                        // Uncheck corresponding desktop checkbox
+                        const checkbox = document.querySelector(`input[data-filter="${filterType}"][value="${filterValue}"]`);
+                        if (checkbox) checkbox.checked = false;
+                        
+                        // Uncheck corresponding mobile checkbox
+                        const mobileCheckbox = mobileFiltersContainer.querySelector(`input[data-filter="${filterType}"][value="${filterValue}"]`);
+                        if (mobileCheckbox) mobileCheckbox.checked = false;
+                    }
+                    
+                    updateProducts();
+                }
+            });
+            
+            // Add to cart buttons
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.add-to-cart')) {
+                    const button = e.target.closest('.add-to-cart');
+                    const productId = button.dataset.id;
+                    addToCart(productId);
+                }
+            });
+            
+            // Navigation dropdown category links
+            document.querySelectorAll('.dropdown-content a[data-category]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const category = this.dataset.category;
+                    
+                    // Clear all filters first
+                    clearAllFilters();
+                    
+                    // Set category filter
+                    activeFilters.category = [category];
+                    document.querySelector(`#category-${category}`).checked = true;
+                    
+                    // Update mobile checkbox
+                    const mobileCheckbox = mobileFiltersContainer.querySelector(`#category-${category}`);
+                    if (mobileCheckbox) mobileCheckbox.checked = true;
+                    
+                    updateProducts();
+                });
+            });
+            
+            // Mobile filters toggle
+            mobileFiltersToggle.addEventListener('click', function() {
+                mobileFiltersSidebar.classList.add('active');
+                mobileFiltersOverlay.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            });
+            
+            // Close mobile filters
+            closeFiltersBtn.addEventListener('click', closeMobileFilters);
+            mobileFiltersOverlay.addEventListener('click', closeMobileFilters);
+            
+            // Close mobile filters with ESC key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeMobileFilters();
+                }
+            });
+            
+            // Filter group accordion
+            document.querySelectorAll('.filter-title').forEach(title => {
+                title.addEventListener('click', function() {
+                    const icon = this.querySelector('i');
+                    const options = this.nextElementSibling;
+                    
+                    if (options.style.maxHeight && options.style.maxHeight !== '0px') {
+                        options.style.maxHeight = '0';
+                        options.style.opacity = '0';
+                        icon.style.transform = 'rotate(0deg)';
+                    } else {
+                        options.style.maxHeight = options.scrollHeight + 'px';
+                        options.style.opacity = '1';
+                        icon.style.transform = 'rotate(180deg)';
+                    }
+                });
+                
+                // Initialize collapsed state
+                const options = title.nextElementSibling;
+                options.style.maxHeight = options.scrollHeight + 'px';
+                options.style.opacity = '1';
+                title.querySelector('i').style.transform = 'rotate(180deg)';
+            });
+        }
+
+        // Close Mobile Filters
+        function closeMobileFilters() {
+            mobileFiltersSidebar.classList.remove('active');
+            mobileFiltersOverlay.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+
+        // Update Products
+        function updateProducts() {
+            const filteredProducts = filterProducts();
+            renderProducts(filteredProducts);
+            updateActiveFiltersDisplay();
+            updatePriceSlider();
+        }
+
+        // Clear All Filters
+        function clearAllFilters() {
+            // Reset active filters
+            activeFilters = {
+                category: [],
+                brand: [],
+                rating: [],
+                availability: [],
+                minPrice: 0,
+                maxPrice: 3000
+            };
+            
+            // Uncheck all desktop checkboxes
+            document.querySelectorAll('.filters-container input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            
+            // Uncheck all mobile checkboxes
+            mobileFiltersContainer.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            
+            // Reset sort to default
+            sortSelect.value = 'default';
+            
+            // Close mobile filters if open
+            closeMobileFilters();
+            
+            updateProducts();
+        }
+
+        // Add to Cart
+        function addToCart(productId) {
+            const cartCount = document.querySelector('.cart-count');
+            let currentCount = parseInt(cartCount.textContent);
+            cartCount.textContent = currentCount + 1;
+            
+            // Find the button and animate it
+            const button = document.querySelector(`.add-to-cart[data-id="${productId}"]`);
+            if (button) {
+                button.style.backgroundColor = '#00cc66';
+                button.innerHTML = '<i class="fas fa-check"></i>';
+                
+                setTimeout(() => {
+                    button.style.backgroundColor = '';
+                    button.innerHTML = '<i class="fas fa-cart-plus"></i>';
+                }, 1000);
+            }
+            
+            // In a real app, you would add the product to a cart array or send to server
+            console.log(`Added product ${productId} to cart`);
+        }
+    </script>
+</body>
+</html>
